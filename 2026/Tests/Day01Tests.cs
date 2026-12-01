@@ -43,13 +43,26 @@ public class Day01Tests
     }
 
     [Fact]
-    public void Calculate()
+    public void CalculateP1()
     {
         // Arrange
         var expected = 186276;
 
         // Act
         var result = Src.Day01.SolutionP1.Calculate(_testData);
+
+        // Assert
+        expected.Should().Be(result);
+    }
+
+    [Fact]
+    public void CalculateP2()
+    {
+        // Arrange
+        var expected = 193050;
+
+        // Act
+        var result = Src.Day01.SolutionP2.Calculate(_testData);
 
         // Assert
         expected.Should().Be(result);
