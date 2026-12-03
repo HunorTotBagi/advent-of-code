@@ -4,11 +4,6 @@ namespace Tests;
 
 public class Day02Tests
 {
-    private readonly string _testData1 = AppDomain.CurrentDomain.BaseDirectory + "../../../../Src/Day02/testData1.txt";
-    private readonly string _testData2 = AppDomain.CurrentDomain.BaseDirectory + "../../../../Src/Day02/testData2.txt";
-    private readonly string _testData3 = AppDomain.CurrentDomain.BaseDirectory + "../../../../Src/Day02/testData3.txt";
-    private readonly string _testData4 = AppDomain.CurrentDomain.BaseDirectory + "../../../../Src/Day02/testData4.txt";
-
     [Theory]
     [InlineData('r', 'o', 1)]
     [InlineData('o', 'b', 3)]
@@ -18,7 +13,6 @@ public class Day02Tests
     public void ReadData(char first, char second, int expected)
     {
         // Arrange
-        
 
         // Act
         var result = Src.Day02.SolutionP1.GetDistance(first, second);
@@ -27,57 +21,17 @@ public class Day02Tests
         result.Should().Be(expected);
     }
 
-    [Fact]
-    public void Calculate1()
+    [Theory]
+    [InlineData("testData1.txt", 16)]
+    [InlineData("testData2.txt", 11)]
+    [InlineData("testData3.txt", 30)]
+    [InlineData("testData4.txt", 35)]
+    public void Calculate(string fileName, int expected)
     {
-        // Arrange
-        var expected = 16;
+        var path = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"../../../../Src/Day02",fileName));
 
-        // Act
-        var result = Src.Day02.SolutionP1.Calculate(_testData1);
+        var result = Src.Day02.SolutionP1.Calculate(path);
 
-        // Assert
         result.Should().Be(expected);
     }
-
-
-    [Fact]
-    public void Calculate2()
-    {
-        // Arrange
-        var expected = 11;
-
-        // Act
-        var result = Src.Day02.SolutionP1.Calculate(_testData2);
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Fact]
-    public void Calculate3()
-    {
-        // Arrange
-        var expected = 30;
-
-        // Act
-        var result = Src.Day02.SolutionP1.Calculate(_testData3);
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
-    [Fact]
-    public void Calculate4()
-    {
-        // Arrange
-        var expected = 35;
-
-        // Act
-        var result = Src.Day02.SolutionP1.Calculate(_testData4);
-
-        // Assert
-        result.Should().Be(expected);
-    }
-
 }
