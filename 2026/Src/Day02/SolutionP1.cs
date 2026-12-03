@@ -9,7 +9,7 @@ public class SolutionP1
 
         var realpuzzle = "r" + myPuzzle;
 
-        for (var i = 0; i < myPuzzle.Length; i++)
+        for (var i = 0; i < realpuzzle.Length - 1; i++)
             result += GetDistance(realpuzzle[i], realpuzzle[i + 1]);
 
         return result;
