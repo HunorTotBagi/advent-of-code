@@ -1,38 +1,36 @@
-﻿using System.Numerics;
-
-namespace Src.Day03;
+﻿namespace Src.Day03;
 
 public class SolutionP1
 {
     public static int Calculate(string filePath)
     {
+        var numberOfSquares = 0;
         var matrix = ReadFile(filePath);
 
-        var count = 0;
-
-        for (var i = 0; i < matrix.Count; i++)
-        {
-            for(var j =0;j < matrix[0].Count; j++)
-            {
+        for (var i = 0; i < matrix.Count - 1; i++)
+            for(var j =0;j < matrix[0].Count - 1; j++)
                 if (matrix[i][j] == '#')
-                {
-                    count += CountedSquares(filePath, i, j);
-                }
-            }
-        }
+                    numberOfSquares += CountSquares(matrix, i, j);
+
+        return numberOfSquares;
     }
 
-    public static int CountedSquares(string filePath, int i, int j)
+    public static int CountSquares(List<List<char>> matrix, int x, int y)
     {
-        var matrix = ReadFile(filePath);
+        var squareCount = 0;
 
-        for (var x = i; x < matrix.Count; i++)
+        for (var i = y + 1; i < matrix[0].Count(); i++)
         {
-            if 
+            if (matrix[x][i] == '#')
+            {
+                var distance = i - y;
+
+                if (x + distance < matrix.Count && matrix[x + distance][y] == '#' && matrix[x + distance][i] == '#')
+                    squareCount++;
+            }
         }
 
-
-        return 5;
+        return squareCount;
     }
 
 
